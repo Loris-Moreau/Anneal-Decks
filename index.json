@@ -2,6 +2,22 @@
   "version": 1,
   "decks": [
     {
+      "id": "doc-c-high-performance",
+      "title": "C++ high performance",
+      "source": {
+        "kind": "pdf",
+        "ref": "(2018) C++ high performance.pdf, A Tour of C++.pdf, Art Of Writing Efficient Programs.pdf, Asynchronous Programming With C++.pdf, Beginning C++ Game Programming 3E.pdf, Beginning C++ through game programming 4th.pdf, Building Low Latency Applications With C++.pdf, C++ 20 STL Cookbook.pdf, C++ Coding Standards.pdf, C++ High Performance.pdf, C++ In Embedded Systems.pdf, C++ Memory Management.pdf, C++ Programming For Linux Systems.pdf, C++ Today.pdf, C++ Workshop.pdf, Data Structures and Algorithms with the C++ STL.pdf, Debunking C++ Myths.pdf, Effective C++ 3rd Edition - Meyers (May 2005).pdf, Expert C++ 2E.pdf, Hands-On Design Patterns with C++ 2E.pdf, Modern C++ Programming Cookbook 3E.pdf, Modern CMake for C++ 2E.pdf, Refactoring with C++.pdf, Software Architecture with C++.pdf, Template Metaprogramming with C++.pdf, The C++ Standard Library - 2nd Edition.pdf"
+      },
+      "license": "CC0-1.0",
+      "language": "en",
+      "pipelineVersion": "ingest-0.1+llm",
+      "cardCount": 40,
+      "conceptCount": 16,
+      "bytes": 49561,
+      "sha256": "40941cce1fd32d4d6a0ec39414f13f5866aabc16c1789faad1f34bb17a58019d",
+      "path": "decks/doc-c-high-performance"
+    },
+    {
       "id": "wiki-accounting",
       "title": "Accounting (Wikipedia)",
       "source": {
