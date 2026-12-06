@@ -1,0 +1,175 @@
+{
+  "id": "doc-c-high-performance",
+  "title": "C++ high performance",
+  "source": {
+    "kind": "pdf",
+    "ref": "(2018) C++ high performance.pdf, A Tour of C++.pdf, Art Of Writing Efficient Programs.pdf, Asynchronous Programming With C++.pdf, Beginning C++ Game Programming 3E.pdf, Beginning C++ through game programming 4th.pdf, Building Low Latency Applications With C++.pdf, C++ 20 STL Cookbook.pdf, C++ Coding Standards.pdf, C++ High Performance.pdf, C++ In Embedded Systems.pdf, C++ Memory Management.pdf, C++ Programming For Linux Systems.pdf, C++ Today.pdf, C++ Workshop.pdf, Data Structures and Algorithms with the C++ STL.pdf, Debunking C++ Myths.pdf, Effective C++ 3rd Edition - Meyers (May 2005).pdf, Expert C++ 2E.pdf, Hands-On Design Patterns with C++ 2E.pdf, Modern C++ Programming Cookbook 3E.pdf, Modern CMake for C++ 2E.pdf, Refactoring with C++.pdf, Software Architecture with C++.pdf, Template Metaprogramming with C++.pdf, The C++ Standard Library - 2nd Edition.pdf"
+  },
+  "license": "CC0-1.0",
+  "localOnly": false,
+  "language": "en",
+  "pipelineVersion": "ingest-0.1+llm",
+  "generation": {
+    "model": "gemini-3.6-flash",
+    "promptVersion": "rubric-cards-1"
+  },
+  "sources": [
+    {
+      "name": "(2018) C++ high performance.pdf",
+      "format": "pdf",
+      "sha256": "a666a2ef34cf8b0f073fe3c2b890e499e6c9434429f29ead1b077653aa2961a3",
+      "pages": 541
+    },
+    {
+      "name": "A Tour of C++.pdf",
+      "format": "pdf",
+      "sha256": "497878e7d673c224ed81983e3358758b9f68d172466cdfdf9913f694f068b571",
+      "pages": 193
+    },
+    {
+      "name": "Art Of Writing Efficient Programs.pdf",
+      "format": "pdf",
+      "sha256": "65abff151517708de456c3161a48cab5f81cb3e9b276598d11c344aa6aa6ce28",
+      "pages": 465
+    },
+    {
+      "name": "Asynchronous Programming With C++.pdf",
+      "format": "pdf",
+      "sha256": "8fe552d70e25477bc8ad6763b6a6810e1ffcd30272b0fef0e12d166c040476b7",
+      "pages": 424
+    },
+    {
+      "name": "Beginning C++ Game Programming 3E.pdf",
+      "format": "pdf",
+      "sha256": "120b1e7d0d9d399664838dc58504eb9bfef10148c50ca7e254264b7cdf103339",
+      "pages": 659
+    },
+    {
+      "name": "Beginning C++ through game programming 4th.pdf",
+      "format": "pdf",
+      "sha256": "1b814ac99db654e056643a8dbce11d2532bc7a4db753df7fd6f9afc917bd000d",
+      "pages": 447
+    },
+    {
+      "name": "Building Low Latency Applications With C++.pdf",
+      "format": "pdf",
+      "sha256": "50d54a598c5602a4586c9c9884044cac3db09b4ed32aaed1da457fd0e418510c",
+      "pages": 507
+    },
+    {
+      "name": "C++ 20 STL Cookbook.pdf",
+      "format": "pdf",
+      "sha256": "cc73ff4cbf73016fc79e054ed95f9ac8455ec8008e3d49280b05e8d9040021b1",
+      "pages": 450
+    },
+    {
+      "name": "C++ Coding Standards.pdf",
+      "format": "pdf",
+      "sha256": "143a3f2f1ea3a90070663d8208ba031d879e13375aed7011bfba1c87f4bc81fc",
+      "pages": 225
+    },
+    {
+      "name": "C++ High Performance.pdf",
+      "format": "pdf",
+      "sha256": "b1f705722a1331cb1f264b1e9a2eaa798feb2565b935f31715e5aad544fc388c",
+      "pages": 545
+    },
+    {
+      "name": "C++ In Embedded Systems.pdf",
+      "format": "pdf",
+      "sha256": "b4671e7ce2c423675436b2d0a2fa2ff4c84097b5f0948f43979101aac399dadf",
+      "pages": 402
+    },
+    {
+      "name": "C++ Memory Management.pdf",
+      "format": "pdf",
+      "sha256": "611eb2b6741048cc4997dff30b3e23d0b3150768e07610b7f1a1cbbbbf632051",
+      "pages": 442
+    },
+    {
+      "name": "C++ Programming For Linux Systems.pdf",
+      "format": "pdf",
+      "sha256": "9a7f58e65e13eece7bb1997a7344683d1a133a965abdfd9fb8e6b140d15d1da6",
+      "pages": 288
+    },
+    {
+      "name": "C++ Today.pdf",
+      "format": "pdf",
+      "sha256": "5a8d8f496692f3d6f1de01897ae7372fc37f5f2fd6acf8380d131bdaa47cd079",
+      "pages": 74
+    },
+    {
+      "name": "C++ Workshop.pdf",
+      "format": "pdf",
+      "sha256": "f7f96fa35fed4cecac09f93123a349e430aeeb3c208eb5f03067ec4756f2673e",
+      "pages": 605
+    },
+    {
+      "name": "Data Structures and Algorithms with the C++ STL.pdf",
+      "format": "pdf",
+      "sha256": "c5c938e27caed207e4af127bfc9ffd8c94bc954af4cd7cd68e32fdfe724dd837",
+      "pages": 458
+    },
+    {
+      "name": "Debunking C++ Myths.pdf",
+      "format": "pdf",
+      "sha256": "3420d63f24bec767ecf3888426195bd492e755c6c804a02b8265b9d25d75fc70",
+      "pages": 226
+    },
+    {
+      "name": "Effective C++ 3rd Edition - Meyers (May 2005).pdf",
+      "format": "pdf",
+      "sha256": "110fdc359b30c80b2e2df29d8a70713796b783db316aed90716db18d672acdcd",
+      "pages": 321
+    },
+    {
+      "name": "Expert C++ 2E.pdf",
+      "format": "pdf",
+      "sha256": "6be28858e0ccdbc6ea68fca63f46e8dffa81c6e71f65101774a25cdc4c024793",
+      "pages": 605
+    },
+    {
+      "name": "Hands-On Design Patterns with C++ 2E.pdf",
+      "format": "pdf",
+      "sha256": "33e5449b2ba50a4df9578a0972eb4153c1b57807c9cb86b4207afb567f00a86d",
+      "pages": 626
+    },
+    {
+      "name": "Modern C++ Programming Cookbook 3E.pdf",
+      "format": "pdf",
+      "sha256": "d47a1d4612c7534670d3af8ef32c9aeb3c616d4abc8f71b537d1f5f9fa60d5f8",
+      "pages": 817
+    },
+    {
+      "name": "Modern CMake for C++ 2E.pdf",
+      "format": "pdf",
+      "sha256": "de79a034722dd8db16543119350b4b0eee6df2e972e2a9460e0c0431bd572adb",
+      "pages": 505
+    },
+    {
+      "name": "Refactoring with C++.pdf",
+      "format": "pdf",
+      "sha256": "ccb075690806f6ee145b809dcc81c55a370184ee7f14e4165bef84ab62472339",
+      "pages": 369
+    },
+    {
+      "name": "Software Architecture with C++.pdf",
+      "format": "pdf",
+      "sha256": "42eab9f2cf4b46113cf8be61449367e6e43b787e1b9141b9dc15d46aaf8e4892",
+      "pages": 522
+    },
+    {
+      "name": "Template Metaprogramming with C++.pdf",
+      "format": "pdf",
+      "sha256": "6a639a928596f95b97c104c90d40008b8f7ff999bc9e6e291e8f0b5b87911949",
+      "pages": 480
+    },
+    {
+      "name": "The C++ Standard Library - 2nd Edition.pdf",
+      "format": "pdf",
+      "sha256": "a60b8e5d7b3588d4ea5a4377761ea10a2abc09c35137a37da51c85dec06d2874",
+      "pages": 1184
+    }
+  ],
+  "sha256": "40941cce1fd32d4d6a0ec39414f13f5866aabc16c1789faad1f34bb17a58019d"
+}

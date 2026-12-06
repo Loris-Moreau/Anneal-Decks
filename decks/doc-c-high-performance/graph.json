@@ -1,0 +1,84 @@
+{
+  "concepts": [
+    {
+      "id": "doc:2018-c-high-performance#foreword-e73b75",
+      "title": "Foreword",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#preface-7bc296",
+      "title": "Preface …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#get-the-most-out-of-this-book-80d444",
+      "title": "Get the most out of this book › Conventions used …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#why-c-abstractions-in-other-la-c0dca0",
+      "title": "Why C++? › Abstractions in other languages …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#c-compared-with-other-language-3a69a8",
+      "title": "C++ compared with other languages › Competing languages and performance …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#c-compared-with-other-language-1ddfe4",
+      "title": "C++ compared with other languages › Value semantics …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#c-compared-with-other-language-e69b48",
+      "title": "C++ compared with other languages › Object ownership …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#c-compared-with-other-language-ff3348",
+      "title": "C++ compared with other languages › Drawbacks of C++ …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#essential-c-techniques-ea1868",
+      "title": "Essential C++ Techniques …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#automatic-type-deduction-with-e33e0f",
+      "title": "Automatic type deduction with the auto keyword › Using auto for variables …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#automatic-type-deduction-with-5690c3",
+      "title": "Automatic type deduction with the auto keyword › Practices for ease of use …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#move-semantics-explained-swapp-40ebfe",
+      "title": "Move semantics explained › Swapping two objects …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#move-semantics-explained-resou-87e829",
+      "title": "Move semantics explained › Resource acquisition and the rule of five",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#move-semantics-explained-pass-577492",
+      "title": "Move semantics explained › Pass by value when applicable …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#designing-interfaces-with-erro-9927c6",
+      "title": "Designing interfaces with error handling › Class invariants …",
+      "prerequisites": []
+    },
+    {
+      "id": "doc:2018-c-high-performance#designing-interfaces-with-erro-d313b2",
+      "title": "Designing interfaces with error handling › Performance impact …",
+      "prerequisites": []
+    }
+  ]
+}
