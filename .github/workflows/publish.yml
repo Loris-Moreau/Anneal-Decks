@@ -1,43 +1,58 @@
 name: Publish index and release
 
+# After decks change on main: validate them, regenerate index.json, commit it, tag a release.
+#
+# Two jobs, so that code from the app repository never runs next to a token that can write:
+#   index   (read-only token)  checks out the validator, validates, builds index.json, uploads it as an artifact.
+#   release (write token)      runs no project code: it checks the index is well formed, commits it, tags, releases.
+# Branch protection on main must allow github-actions[bot] to push (or main must have none).
+
 on:
   push:
     branches: [main]
     paths:
       - "decks/**"
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: publish
   cancel-in-progress: false
 
 jobs:
-  publish:
+  index:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
-      - uses: actions/checkout@v4
+      # Set the repository variable ANNEAL_REF to a release tag (or a commit) of the app repository to pin the validator.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: ${{ github.repository_owner }}/Anneal
           ref: ${{ vars.ANNEAL_REF || 'main' }}
           path: .anneal
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - name: Record which validator ran
+        run: echo "Validator commit $(git -C .anneal rev-parse HEAD)"
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          version: latest
           package_json_file: .anneal/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
       - name: Install tools
         working-directory: .anneal
-        run: pnpm install --frozen-lockfile --filter "@anneal/cli..."
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter "@anneal/cli..."
 
       - name: Validate decks
         working-directory: .anneal
@@ -45,18 +60,47 @@ jobs:
 
       - name: Regenerate index.json
         working-directory: .anneal
-        run: pnpm anneal index "$GITHUB_WORKSPACE/decks" --out "$GITHUB_WORKSPACE/index.json"
+        run: pnpm anneal index "$GITHUB_WORKSPACE/decks" --out "$RUNNER_TEMP/index.json"
 
-      # Needs permission to push to main (branch protection must allow github-actions[bot] or this repo must have none).
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: index
+          path: ${{ runner.temp }}/index.json
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: index
+          path: ${{ runner.temp }}/index
+
+      # The index is data that clients download, so refuse anything that is not shaped like one.
+      - name: Check the index
+        run: jq -e '.version == 1 and (.decks | type == "array")' "$RUNNER_TEMP/index/index.json" > /dev/null
+
       - name: Commit index, tag, release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "$RUNNER_TEMP/index/index.json" index.json
           git add index.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update index"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
           TAG="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"

@@ -1,5 +1,8 @@
 name: Validate decks
 
+# Checks every deck in a pull request with the validator from the Anneal app repository.
+# Read-only token, no secrets, no install scripts, and no credentials left in the checked-out folders.
+
 on:
   pull_request:
     paths:
@@ -12,10 +15,12 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 2
+          persist-credentials: false
 
       # On pull_request events HEAD is the merge commit and HEAD^1 is the base branch tip.
       - name: PRs must not edit index.json (CI regenerates it)
@@ -25,25 +30,31 @@ jobs:
             exit 1
           fi
 
-      # The validator lives in the app repo. Pin ANNEAL_REF (repo variable) to a tag once the app is released.
-      - uses: actions/checkout@v4
+      # The validator lives in the app repo. Set the repository variable ANNEAL_REF to a release tag (or a commit)
+      # so that what runs here only changes when you decide it should. Without it, the main branch is used.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: ${{ github.repository_owner }}/Anneal
           ref: ${{ vars.ANNEAL_REF || 'main' }}
           path: .anneal
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v4
+      - name: Record which validator ran
+        run: echo "Validator commit $(git -C .anneal rev-parse HEAD)"
+
+      # The pnpm version comes from "packageManager" in the app repo's package.json.
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          version: latest
           package_json_file: .anneal/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
+      # --ignore-scripts: the validator needs no install scripts, and a pull request must not be able to run any.
       - name: Install validator
         working-directory: .anneal
-        run: pnpm install --frozen-lockfile --filter "@anneal/cli..."
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter "@anneal/cli..."
 
       - name: Validate decks
         working-directory: .anneal
