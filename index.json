@@ -18,6 +18,22 @@
       "path": "decks/doc-c-high-performance"
     },
     {
+      "id": "doc-humane-understanding-and-living-trough-the-day",
+      "title": "Humane Understanding and living trough the day",
+      "source": {
+        "kind": "other",
+        "ref": "An Essay Concerning Humane Understanding, Volume 2 by John Locke.epub, How to Live on 24 Hours a Day by Arnold Bennett.epub"
+      },
+      "license": "CC-BY-SA-4.0",
+      "language": "en",
+      "pipelineVersion": "ingest-0.1+llm",
+      "cardCount": 3,
+      "conceptCount": 1,
+      "bytes": 4505,
+      "sha256": "66813f5bd7ba6c8da9270308ce0908f1e53af44279cf1364e9b35929a8a88f8c",
+      "path": "decks/doc-humane-understanding-and-living-trough-the-day"
+    },
+    {
       "id": "wiki-accounting",
       "title": "Accounting (Wikipedia)",
       "source": {
