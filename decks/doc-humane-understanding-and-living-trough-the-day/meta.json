@@ -1,0 +1,29 @@
+{
+  "id": "doc-humane-understanding-and-living-trough-the-day",
+  "title": "Humane Understanding and living trough the day",
+  "source": {
+    "kind": "other",
+    "ref": "An Essay Concerning Humane Understanding, Volume 2 by John Locke.epub, How to Live on 24 Hours a Day by Arnold Bennett.epub"
+  },
+  "license": "CC-BY-SA-4.0",
+  "localOnly": false,
+  "language": "en",
+  "pipelineVersion": "ingest-0.1+llm",
+  "generation": {
+    "model": "gemini-3.6-flash",
+    "promptVersion": "rubric-cards-1"
+  },
+  "sources": [
+    {
+      "name": "An Essay Concerning Humane Understanding, Volume 2 by John Locke.epub",
+      "format": "epub",
+      "sha256": "6ee1e8d022a956304bb082ac3d19b47e881691a787bdd22d077abab5cf074f5a"
+    },
+    {
+      "name": "How to Live on 24 Hours a Day by Arnold Bennett.epub",
+      "format": "epub",
+      "sha256": "ceef6557ddda1d770f0af3b5ef508a24f93d043aa7422e32e05188320ff49e33"
+    }
+  ],
+  "sha256": "66813f5bd7ba6c8da9270308ce0908f1e53af44279cf1364e9b35929a8a88f8c"
+}
